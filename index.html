@@ -1,0 +1,92 @@
+with open("index_2.html", "r", encoding="utf-8") as f:
+    html = f.read()
+
+# 1. Textura mais moderna em relevo (embossed geometric-floral sutil com efeito de luz e sombra)
+old_css_texture = """    /* Textura de papel floral branco em relevo */
+    .embossed-floral {
+      background-color: #f7f6f2;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.9) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(220, 215, 205, 0.35) 0%, transparent 45%),
+        url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23e2dfd8' stroke-width='1.2'%3E%3Cpath d='M90 10 C110 35, 110 65, 90 90 C70 65, 70 35, 90 10Z'/%3E%3Cpath d='M90 90 C110 115, 110 145, 90 170 C70 145, 70 115, 90 90Z'/%3E%3Cpath d='M10 90 C35 70, 65 70, 90 90 C65 110, 35 110, 10 90Z'/%3E%3Cpath d='M90 90 C115 70, 145 70, 170 90 C145 110, 115 110, 90 90Z'/%3E%3Cpath d='M32 32 C60 40, 75 55, 90 90 C55 75, 40 60, 32 32Z'/%3E%3Cpath d='M148 32 C120 40, 105 55, 90 90 C125 75, 140 60, 148 32Z'/%3E%3Cpath d='M32 148 C60 140, 75 125, 90 90 C55 105, 40 120, 32 148Z'/%3E%3Cpath d='M148 148 C120 140, 105 125, 90 90 C125 105, 140 120, 148 148Z'/%3E%3Ccircle cx='90' cy='90' r='8' stroke='%23dcd8cf'/%3E%3C/g%3E%3C/svg%3E");
+    }"""
+
+new_css_texture = """    /* Textura moderna de papel branco em relevo (efeito light & shadow) */
+    .embossed-floral {
+      background-color: #f6f4ef;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(255, 255, 255, 0.95) 0%, transparent 48%),
+        radial-gradient(circle at 88% 90%, rgba(218, 212, 200, 0.38) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cfilter id='emboss' x='-10%25' y='-10%25' width='120%25' height='120%25'%3E%3CfeDropShadow dx='1' dy='1' stdDeviation='0.7' flood-color='%23ffffff' flood-opacity='0.95'/%3E%3CfeDropShadow dx='-0.8' dy='-0.8' stdDeviation='0.6' flood-color='%23d8d2c6' flood-opacity='0.75'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23emboss)' fill='none' stroke='%23e8e4dc' stroke-width='1.15'%3E%3Cpath d='M80 8 C96 34, 96 54, 80 80 C64 54, 64 34, 80 8Z'/%3E%3Cpath d='M80 80 C96 106, 96 126, 80 152 C64 126, 64 106, 80 80Z'/%3E%3Cpath d='M8 80 C34 64, 54 64, 80 80 C54 96, 34 96, 8 80Z'/%3E%3Cpath d='M80 80 C106 64, 126 64, 152 80 C126 96, 106 96, 80 80Z'/%3E%3Ccircle cx='80' cy='80' r='18' stroke-width='0.8'/%3E%3Ccircle cx='80' cy='80' r='5' fill='%23eeebe4' stroke='none'/%3E%3Cpath d='M26 26 Q53 53 80 80 Q107 53 134 26' stroke-width='0.7' stroke-opacity='0.7'/%3E%3Cpath d='M26 134 Q53 107 80 80 Q107 107 134 134' stroke-width='0.7' stroke-opacity='0.7'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: auto, auto, 160px 160px;
+    }"""
+
+assert old_css_texture in html, "old_css_texture not found"
+html = html.replace(old_css_texture, new_css_texture)
+
+# 2. Deixar o nome apenas [Maria Alice Ramos] na seção principal (remover Bezerra Sousa)
+old_name_block = """        <h1 class="font-script text-5xl sm:text-6xl text-gold mt-6 leading-none">
+          Maria Alice Ramos
+        </h1>
+        <p class="font-script text-3xl text-gold mt-1">
+          Bezerra Sousa
+        </p>"""
+
+new_name_block = """        <h1 class="font-script text-5xl sm:text-6xl text-gold mt-6 leading-none">
+          Maria Alice Ramos
+        </h1>"""
+
+assert old_name_block in html, "old_name_block not found"
+html = html.replace(old_name_block, new_name_block)
+
+# 3. Trocar os laços pretos pela mesma estampa em relevo do restante do convite
+old_countdown_card = """      <div class="relative bg-white/95 border border-[#cfc9be] px-6 py-12 text-center shadow-sm">
+        <!-- Laços pretos minimalistas nos cantos superiores -->
+        <svg class="w-12 h-12 absolute -top-5 -left-4 text-[#141414] drop-shadow-sm" viewBox="0 0 64 64" fill="currentColor">
+          <path d="M32 24 C20 10, 6 14, 10 26 C13 34, 24 30, 32 24Z"/>
+          <path d="M32 24 C44 10, 58 14, 54 26 C51 34, 40 30, 32 24Z"/>
+          <path d="M29 26 L18 54 L26 48 L31 28Z"/>
+          <path d="M35 26 L46 54 L38 48 L33 28Z"/>
+          <circle cx="32" cy="24" r="4"/>
+        </svg>
+
+        <svg class="w-12 h-12 absolute -top-5 -right-4 text-[#141414] drop-shadow-sm" viewBox="0 0 64 64" fill="currentColor">
+          <path d="M32 24 C20 10, 6 14, 10 26 C13 34, 24 30, 32 24Z"/>
+          <path d="M32 24 C44 10, 58 14, 54 26 C51 34, 40 30, 32 24Z"/>
+          <path d="M29 26 L18 54 L26 48 L31 28Z"/>
+          <path d="M35 26 L46 54 L38 48 L33 28Z"/>
+          <circle cx="32" cy="24" r="4"/>
+        </svg>"""
+
+new_countdown_card = """      <div class="relative embossed-floral border border-[#cfc9be] px-6 py-12 text-center shadow-sm">"""
+
+assert old_countdown_card in html, "old_countdown_card not found"
+html = html.replace(old_countdown_card, new_countdown_card)
+
+# 4. Contagem regressiva a partir de 04/01/2026 até 19/02/2026 (46 dias fixos como base ou dinâmico a partir de 04/01/2026)
+old_script_countdown = """    // Contagem Regressiva para 19/02/2026 às 19:00
+    const targetDate = new Date("2026-02-19T19:00:00-03:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = targetDate - now;"""
+
+new_script_countdown = """    // Contagem Regressiva a partir de 04/01/2026 até 19/02/2026 às 19:00
+    const startDate = new Date("2026-01-04T00:00:00-03:00").getTime();
+    const targetDate = new Date("2026-02-19T19:00:00-03:00").getTime();
+    const pageLoadedAt = Date.now();
+
+    function updateCountdown() {
+      const now = Date.now();
+      // Antes de 04/01/2026 ou se já passou de 19/02/2026, mostra a contagem partindo de 04/01/2026
+      const diff = (now >= startDate && now < targetDate)
+        ? (targetDate - now)
+        : Math.max(0, (targetDate - startDate) - (now - pageLoadedAt));"""
+
+assert old_script_countdown in html, "old_script_countdown not found"
+html = html.replace(old_script_countdown, new_script_countdown)
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html)
+
+print("index.html atualizado com sucesso!")
